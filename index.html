@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistem inventaris Laboratorium TKJ untuk mengelola data perangkat.">
+    <title>TKJ LAB INVENTORY</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fas fa-network-wired"></i></div>
+                <div>
+                    <h2>TKJ LAB</h2>
+                    <span>INVENTORY SYSTEM</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MENU UTAMA</div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-page="dashboard">
+                    <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-page="inventory">
+                    <i class="fas fa-boxes-stacked"></i><span>Data Inventaris</span>
+                </a>
+                <a href="#" class="menu-item" data-page="add">
+                    <i class="fas fa-circle-plus"></i><span>Tambah Perangkat</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-info">
+                    <i class="fas fa-circle-info"></i>
+                    <div>
+                        <strong>TKJ LAB INVENTORY</strong>
+                        <span>Sistem pengelolaan perangkat laboratorium.</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-heading">
+                    <span class="eyebrow">SISTEM INFORMASI INVENTARIS</span>
+                    <h1>Dashboard</h1>
+                    <p>Kelola dan pantau perangkat Laboratorium TKJ.</p>
+                </div>
+
+                <div class="topbar-profile">
+                    <div class="profile-icon"><i class="fas fa-user"></i></div>
+                    <div class="profile-details">
+                        <strong>Aura Fitroh Andini</strong>
+                        <span>Kelas: 12 TKJ 2</span>
+                        <span>No. Absen: 06</span>
+                    </div>
+                </div>
+            </header>
+
+            <div id="notification" class="notification" role="status" aria-live="polite"></div>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard-page" class="page active">
+                <div class="welcome-section">
+                    <div>
+                        <h2>Ringkasan Inventaris</h2>
+                        <p>Informasi kondisi perangkat Laboratorium TKJ.</p>
+                    </div>
+                    <div class="date-display">
+                        <i class="far fa-calendar"></i>
+                        <span id="current-date">Memuat tanggal...</span>
+                    </div>
+                </div>
+
+                <!-- STATISTIK DASHBOARD -->
+                <div class="stats-grid">
+                    <article class="stat-card total-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-boxes-stacked"></i>
+                        </div>
+                        <div>
+                            <span>Total Perangkat</span>
+                            <h3 id="total-devices">0</h3>
+                            <small>Jumlah seluruh unit</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card good-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <span>Kondisi Baik</span>
+                            <h3 id="good-devices">0</h3>
+                            <small>Jumlah unit berfungsi</small>
+                        </div>
+                    </article>
+
+                    <article class="stat-card broken-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-triangle-exclamation"></i>
+                        </div>
+                        <div>
+                            <span>Kondisi Rusak</span>
+                            <h3 id="broken-devices">0</h3>
+                            <small>Jumlah unit perlu diperiksa</small>
+                        </div>
+                    </article>
+
+                    <!-- KARTU RASIO LAYAK PAKAI -->
+                    <article class="stat-card ratio-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <span>Rasio Layak Pakai</span>
+                            <h3 id="ratio-devices">0%</h3>
+                            <small>Persentase unit kondisi baik</small>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="content-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Data Perangkat Terbaru</h2>
+                            <p>Ringkasan data inventaris laboratorium.</p>
+                        </div>
+                        <button class="btn btn-outline" id="view-all-btn" type="button">
+                            Lihat Semua <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nama Perangkat</th>
+                                    <th>Kategori</th>
+                                    <th>Jumlah</th>
+                                    <th>Kondisi</th>
+                                    <th>Lokasi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-table">
+                                <tr>
+                                    <td colspan="6" class="empty-state">Memuat data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DATA INVENTARIS -->
+            <section id="inventory-page" class="page">
+                <div class="page-intro">
+                    <div>
+                        <h2>Data Inventaris</h2>
+                        <p>Kelola seluruh data perangkat Laboratorium TKJ.</p>
+                    </div>
+                    <button class="btn btn-primary" id="add-device-btn" type="button">
+                        <i class="fas fa-plus"></i> Tambah Perangkat
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="filter-toolbar">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="search" id="search-input"
+                                   placeholder="Cari nama perangkat..."
+                                   aria-label="Cari perangkat">
+                        </div>
+
+                        <select id="category-filter" aria-label="Filter kategori">
+                            <option value="">Semua Kategori</option>
+                            <option value="Komputer">Komputer</option>
+                            <option value="Router">Router</option>
+                            <option value="Switch">Switch</option>
+                            <option value="Access Point">Access Point</option>
+                        </select>
+
+                        <select id="condition-filter" aria-label="Filter kondisi">
+                            <option value="">Semua Kondisi</option>
+                            <option value="Baik">Baik</option>
+                            <option value="Rusak">Rusak</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nama Perangkat</th>
+                                    <th>Kategori</th>
+                                    <th>Jumlah</th>
+                                    <th>Kondisi</th>
+                                    <th>Lokasi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table">
+                                <tr>
+                                    <td colspan="7" class="empty-state">Memuat data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <span id="inventory-count">Menampilkan 0 data</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FORM TAMBAH / EDIT -->
+            <section id="add-page" class="page">
+                <div class="page-intro">
+                    <div>
+                        <h2 id="form-title">Tambah Perangkat</h2>
+                        <p>Lengkapi formulir untuk menyimpan data inventaris.</p>
+                    </div>
+                </div>
+
+                <div class="content-card form-card">
+                    <form id="device-form">
+                        <input type="hidden" id="device-id">
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="device-name">Nama Perangkat <span>*</span></label>
+                                <input type="text" id="device-name" maxlength="80"
+                                       placeholder="Contoh: Komputer LAB 01" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="device-category">Kategori <span>*</span></label>
+                                <select id="device-category" required>
+                                    <option value="">Pilih kategori</option>
+                                    <option value="Komputer">Komputer</option>
+                                    <option value="Router">Router</option>
+                                    <option value="Switch">Switch</option>
+                                    <option value="Access Point">Access Point</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="device-quantity">Jumlah Unit <span>*</span></label>
+                                <input type="number" id="device-quantity" min="1" max="9999"
+                                       placeholder="Masukkan jumlah" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="device-condition">Kondisi <span>*</span></label>
+                                <select id="device-condition" required>
+                                    <option value="">Pilih kondisi</option>
+                                    <option value="Baik">Baik</option>
+                                    <option value="Rusak">Rusak</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="device-location">Lokasi <span>*</span></label>
+                                <input type="text" id="device-location" maxlength="100"
+                                       placeholder="Contoh: Laboratorium TKJ 1" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="device-description">Keterangan</label>
+                                <textarea id="device-description" rows="4" maxlength="300"
+                                          placeholder="Tambahkan keterangan perangkat (opsional)"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="cancel-form-btn">
+                                Batal
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="submit-form-btn">
+                                <i class="fas fa-save"></i> Simpan Perangkat
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <div class="app-note">
+                <span>
+                    <i class="fas fa-shield-halved"></i>
+                    Data tersimpan secara lokal pada browser ini.
+                </span>
+                <span>TKJ LAB INVENTORY</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

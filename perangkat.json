@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "nama": "Komputer LAB 01",
+        "kategori": "Komputer",
+        "jumlah": 10,
+        "kondisi": "Baik",
+        "lokasi": "Laboratorium TKJ 1",
+        "keterangan": "Komputer untuk kegiatan praktik jaringan."
+    },
+    {
+        "id": 2,
+        "nama": "Komputer LAB 02",
+        "kategori": "Komputer",
+        "jumlah": 5,
+        "kondisi": "Rusak",
+        "lokasi": "Laboratorium TKJ 1",
+        "keterangan": "Beberapa unit mengalami kerusakan."
+    },
+    {
+        "id": 3,
+        "nama": "Router MikroTik RB750",
+        "kategori": "Router",
+        "jumlah": 8,
+        "kondisi": "Baik",
+        "lokasi": "Laboratorium TKJ 2",
+        "keterangan": "Digunakan untuk praktik konfigurasi routing."
+    },
+    {
+        "id": 4,
+        "nama": "Router TP-Link",
+        "kategori": "Router",
+        "jumlah": 3,
+        "kondisi": "Rusak",
+        "lokasi": "Laboratorium TKJ 2",
+        "keterangan": "Perangkat perlu dilakukan pemeriksaan."
+    },
+    {
+        "id": 5,
+        "nama": "Switch Cisco 24 Port",
+        "kategori": "Switch",
+        "jumlah": 6,
+        "kondisi": "Baik",
+        "lokasi": "Laboratorium TKJ 1",
+        "keterangan": "Digunakan untuk praktik switching."
+    },
+    {
+        "id": 6,
+        "nama": "Switch TP-Link 16 Port",
+        "kategori": "Switch",
+        "jumlah": 4,
+        "kondisi": "Rusak",
+        "lokasi": "Laboratorium TKJ 2",
+        "keterangan": "Beberapa port tidak berfungsi."
+    },
+    {
+        "id": 7,
+        "nama": "Access Point TP-Link",
+        "kategori": "Access Point",
+        "jumlah": 7,
+        "kondisi": "Baik",
+        "lokasi": "Laboratorium TKJ 1",
+        "keterangan": "Digunakan untuk praktik jaringan wireless."
+    },
+    {
+        "id": 8,
+        "nama": "Access Point Ubiquiti",
+        "kategori": "Access Point",
+        "jumlah": 2,
+        "kondisi": "Rusak",
+        "lokasi": "Laboratorium TKJ 2",
+        "keterangan": "Perangkat mengalami gangguan koneksi."
+    }
+]
